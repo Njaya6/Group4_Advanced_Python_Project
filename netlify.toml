@@ -1,0 +1,9 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The dashboard is a self-contained static page, so there is no npm build.
+# Copy only the files the page needs into dist/, rather than publishing the
+# repo root, which would also serve team_config.json, the databases, etc.
+# These values override the build settings in the Netlify UI.
+[build]
+  command = "mkdir -p dist/backend && cp index.html sample_stock_data.csv PRESENTATION_GUIDE.md TEAM_COLLABORATION_GUIDE.md README.md dist/ && cp backend/main.py dist/backend/"
+  publish = "dist"
