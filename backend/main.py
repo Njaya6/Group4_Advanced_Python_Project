@@ -78,7 +78,7 @@ def serve_dashboard():
     """Serves the full QuantPulse AI frontend directly to teammates over the network."""
     index_file = PROJECT_ROOT / "index.html"
     if not index_file.exists():
-        index_file = PROJECT_ROOT / "index (1).html"
+        index_file = PROJECT_ROOT / "index.html"
     if index_file.exists():
         return FileResponse(index_file)
     return {"message": "QuantPulse AI API running", "docs": "/docs"}
